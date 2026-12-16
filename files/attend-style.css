@@ -39,7 +39,7 @@ body::-webkit-scrollbar { display: none; }
 
 .rollDiv {
  margin: auto;
- margin-bottom: 26px;
+ margin-bottom: 16px;
  width: 50%;
  color: white;
  background: #AAAAFF88;
@@ -78,15 +78,16 @@ select {
  display: grid;
  margin: auto;
  margin-bottom: 10px;
- transform: translate(16%, 0px);
- width: 232px;
+ transform: translate(10%, 0);
+ width: 30%;
+ color: white;
  align-items: center;
  justify-content: center;
  background: #FFFFFF33;
- border: 1px solid lightgray;
+ border: 2px solid lightgray;
  border-radius: 12px;
  padding: 6px;
- box-shadow: 4px 4px 4px 2px rgb(0 0 0 / 0.5);
+ box-shadow: 4px 6px 3px 3px rgb(0 0 0 / 0.6);
  }
 
 .thisButton {
@@ -152,6 +153,6 @@ select {
 @media screen and (max-width: 800px) {
  .rollDiv { width: 80%; }
  .theInputs { margin-left: 2%; width: 90%; }
- .buttonsDiv { transform: translate(0px, 0px); }
+ .buttonsDiv { transform: translate(0px, 0px); width: 75%; }
 
 }
