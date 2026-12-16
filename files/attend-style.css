@@ -150,10 +150,13 @@ select {
  transform: translate(18%,0);
  }
 
+.userSpan { font-size: 8px; color: #FFFFFF88; }
+
 @media screen and (max-width: 800px) {
  .rollDiv { width: 80%; }
  .theInputs { margin-left: 2%; width: 90%; }
  .buttonsDiv { transform: translate(0px, 0px); width: 75%; }
  .favoriteDiv { transform: translate(0,0); }
+ .userSpan { margin: 40%; }
 
 }
