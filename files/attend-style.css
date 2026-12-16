@@ -144,15 +144,16 @@ select {
  width: max-content;
  text-align: center;
  padding: 12px 24px;
- background: #FF0000aa;
+ background: #00FF00aa;
  border: 1px solid #FFFFFFcc;
  border-radius: 6px;
- transform: translate(14%,0);
+ transform: translate(18%,0);
  }
 
 @media screen and (max-width: 800px) {
  .rollDiv { width: 80%; }
  .theInputs { margin-left: 2%; width: 90%; }
  .buttonsDiv { transform: translate(0px, 0px); width: 75%; }
+ .favoriteDiv { transform: translate(0,0); }
 
 }
