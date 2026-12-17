@@ -22,6 +22,9 @@
  </div>
 
  <div class="rollDiv">
+
+ <font style="color: orange; font-weight: bold;">DATOS ASIGNATURA:</font><br>
+
  <form id="attendClass">
  <br>
  FECHA DE HOY:&nbsp;
@@ -32,8 +35,8 @@
 
  EJE DEL CURSO:&nbsp;&nbsp;
  <select class="theInputs" id="thisFacul" name="thisFacul" style="height: 36px; text-transform: none;" onClick="isDisabled(this)">
-  <option value="0" selected disabled hidden>-= Eje / Facultad de la Asignatura =-</option>
-  <option value="1">[1] General, Transversal, Sello </option>
+  <option value="0" selected hidden disabled>- Eje / Facultad de Asignatura -</option>
+  <option value="1">[1] General, Transversal, Sello</option>
   <option value="2">[2] Facultad de Artes &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</option>
   <option value="3">[3] F. Cs. Naturales & Exactas</option>
   <option value="4">[4] Facultad de Educación &nbsp; &nbsp;</option>
@@ -48,7 +51,12 @@
  <input type="text" class="theInputs" id="thisClass" name="Asignatura" placeholder="* Nombre Asignatura" onClick="isDisabled(this)"><br><br>
 
  DOCENTE:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
- <input type="text" class="theInputs" id="thisTeach" name="Docente" placeholder="* Apellido, Nombre" onClick="isDisabled(this)"><br><br>
+ <input type="text" class="theInputs" id="thisTeach" name="Docente" placeholder="* Apellido, Nombre" onClick="isDisabled(this)"><br>
+
+ </div>
+ <div class="rollDiv">
+
+ <font style="color: orange; font-weight: bold;">DATOS ESTUDIANTE:</font><br><br>
 
  TUS APELLIDOS:
  <input type="text" class="theInputs" id="lastNames" name="Apellidos" placeholder="* Apellido Apellido" onClick="isDisabled(this)"><br><br>
@@ -77,14 +85,16 @@
  <input type="text" class="theInputs" id="attendTime" placeholder="1783945440162" disabled style="cursor: not-allowed; text-transform: none;"><br><br>
  </span>
 
- <br>
+ </span>
 
- <div class="buttonsDiv">
-  <div id="currentStatus" style="font-size: 10px;text-align: center; padding: 6px;">...</div>
-  <div class="thisButton" id="rosterButton" style="background: blue; display: block; width: 120px; padding: 6px 24px;">📒 Registro!</div>
-  <button class="theButtons" type="submit" id="attendButton" style="background: green; display: none;">☝️ PRESENTE!</button>
-  <div class="message" id="message"></div>
  </div>
+
+ <div id="buttonsDiv" class="buttonsDiv">
+  <div id="currentStatus" style="font-size: 1em; text-align: center; padding: 6px;">...</div>
+  <div class="thisButton" id="rosterButton" style="background: blue; display: block; width: 120px; padding: 6px 24px;">📒 Ver registro!</div>
+  <button class="theButtons" type="submit" id="attendButton" style="background: green; display: none;">☝️ PRESENTE!</button>
+  <div class="message" id="message">...</div>
+
  </form>
 
 </div>
@@ -313,6 +323,7 @@ if (inputReady && !isPresent) {
   attendBT.innerText = "☝️ PRESENTE!"
   attendBT.style.display = "block"
   rosterBT.style.display = "none"
+  buttonsDiv.style.background = "#33FF33aa"
   currentStatus.innerHTML = "Estás a tiempo... registrate!"
   thisPeriod.value = isPeriod
   rollStatus.value = "Presente"
@@ -324,6 +335,7 @@ if (inputReady && !isPresent) {
   attendBT.innerText = "👇 TARDE!"
   attendBT.style.display = "block"
   rosterBT.style.display = "none"
+  buttonsDiv.style.background = "#AA00AAcc"
   currentStatus.innerHTML = "Tarde... registrar igualmente!"
   thisPeriod.value = isPeriod
   rollStatus.value = "Tarde"
@@ -335,6 +347,7 @@ if (!inputReady) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
+ buttonsDiv.style.background = "#FFFFFF33"
  currentStatus.innerHTML = "Completa tus datos!"
  enableInput()
 }
@@ -343,7 +356,8 @@ if (noShow && !isPresent) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
- currentStatus.innerHTML = "Inscripción finalizada!"
+ buttonsDiv.style.background = "#FF0000cc"
+ currentStatus.innerHTML = "⌛ INSCRIPCIÓN FINALIZADA!!! 🛑"
  thisPeriod.value = "0"
  rollStatus.value = "Ausente"
  enableInput()
@@ -354,6 +368,7 @@ if (isPresent) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
+ buttonsDiv.style.background = "#00CC00aa"
  disableInput()
 }
 
