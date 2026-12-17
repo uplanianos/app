@@ -1,4 +1,4 @@
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <meta charset="utf-8">
 <html lang="en-US">
 <html>
@@ -349,7 +349,7 @@ if (inputReady && !isPresent && !messageActive) {
  }
 }
 
-if (!inputReady && messageActive) {
+if (!inputReady) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
@@ -358,7 +358,7 @@ if (!inputReady && messageActive) {
  enableInput()
 }
 
-if (noShow && !isPresent && messageActive) {
+if (noShow && !isPresent) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
