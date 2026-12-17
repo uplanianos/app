@@ -90,7 +90,7 @@
   <div id="currentStatus" style="font-size: 1em; text-align: center; padding: 6px;">...</div>
   <div class="thisButton" id="rosterButton" style="background: blue; display: block; width: 120px; padding: 6px 24px;">📒 Ver registro!</div>
   <button class="theButtons" type="submit" id="attendButton" style="background: green; display: none;">☝️ PRESENTE!</button>
-  <div class="message" id="message"></div>
+  <div class="message" id="message">...</div>
 
  </form>
 
@@ -176,6 +176,7 @@ let rosterBT = document.getElementById("rosterButton")
 // VARIABLES
 let currentStatus = document.getElementById("currentStatus")
 let isPresent = false // CHECKS PREVIOUS ATTENDANCE!
+let messageActive // CHECKS SUBMIT MESSAGE STATUS - NEW!
 let inputReady // CHECKS STUDENT INPUTS ARE READY!
 // TIME VARIABLES
 let currentTime // IN MILLISECONDS, UPDATE LATER!
@@ -296,6 +297,13 @@ if (thisClass.value !== "" && thisTeach.value !== "" &&
 else { inputReady = false }
 
 
+// CHECKING IF SUBMIT MESSAGE IS ACTIVE - NEW!
+// ======================
+if (message.style.display == "") { messageActive = false }
+if (message.style.display == "none") { messageActive = false }
+if (message.style.display == "block") { messageActive = true; attendBT.disabled = true; }
+else { messageActive = false }
+
 
 // SAVING AND COLORING COMPLETE FIELDS!
 // ========================
@@ -312,11 +320,10 @@ for(let studentInput of theFields) {
 }
 
 
-
 // SHOW BUTTONS
 // ===============
-if (inputReady && !isPresent) {
- if (onTime) {
+if (inputReady && !isPresent && !messageActive) {
+ if (onTime && !messageActive) {
   attendBT.disabled = false
   attendBT.style.background = "green"
   attendBT.innerText = "☝️ PRESENTE!"
@@ -328,7 +335,7 @@ if (inputReady && !isPresent) {
   rollStatus.value = "Presente"
   enableInput()
  }
- if (soLate) {
+ if (soLate && !messageActive) {
   attendBT.disabled = false
   attendBT.style.background = "red"
   attendBT.innerText = "👇 TARDE!"
@@ -342,7 +349,7 @@ if (inputReady && !isPresent) {
  }
 }
 
-if (!inputReady) {
+if (!inputReady && messageActive) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
@@ -351,7 +358,7 @@ if (!inputReady) {
  enableInput()
 }
 
-if (noShow && !isPresent) {
+if (noShow && !isPresent && messageActive) {
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
@@ -417,9 +424,9 @@ let thisDiff = (currentTime - barSet)/(barEnd - barSet)*100
 let barPercent = parseFloat(thisDiff).toFixed(2)
 
 // BAR COLORS FOR CLASS PERIODS
-let barGreeny = 'linear-gradient(to right, lightgreen 0%, #50C878 ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)' 
-let barRedish = 'linear-gradient(to right, pink 0%, #FF3333cc ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)'
+let barGreeny = 'linear-gradient(to right, lightgreen 0%, #50C878 ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)'
 let barPurple = 'linear-gradient(to right, #FFCCFFaa 0%, #FF66FFcc ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)'
+let barRedish = 'linear-gradient(to right, pink 0%, #FF3333cc ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)'
 // BAR COLORS FOR NIGHT AND BREAKS
 let barBlacky = 'linear-gradient(to right, #FF33FFaa 0%, #883388cc ' + barPercent + '%, #8888CC ' + barPercent + '%, #8888CC 100%)'
 let barYellow = 'linear-gradient(to right, #FFFFCC 0%, #FFFF66ee ' + barPercent + '%, #fff ' + barPercent + '%, lightgray 100%)'
@@ -427,7 +434,7 @@ let barYellow = 'linear-gradient(to right, #FFFFCC 0%, #FFFF66ee ' + barPercent 
 // SETTING PROGRESS BAR
 if (barPercent < 20) {
  autoTime.style.background = barGreeny
- if (!isPresent && !noShow && inputReady) {
+ if (!isPresent && !noShow && inputReady && !messageActive) {
   attendBT.disabled = false
   attendBT.style.background = "green"
   attendBT.innerText = "☝️ PRESENTE!"
@@ -441,8 +448,8 @@ if (barPercent < 20) {
 }
 
 if (barPercent >= 20 && barPercent <= 40) {
- autoTime.style.background = barRedish
- if (!isPresent && !noShow && inputReady) {
+ autoTime.style.background = barPurple
+ if (!isPresent && !noShow && inputReady && !messageActive) {
   attendBT.disabled = false
   attendBT.style.background = "red"
   attendBT.innerText = "👇 TARDE!"
@@ -456,7 +463,7 @@ if (barPercent >= 20 && barPercent <= 40) {
 }
 
 if (barPercent > 40) {
- autoTime.style.background = barPurple
+ autoTime.style.background = barRedish
  attendBT.disabled = true
  attendBT.style.display = "none"
  rosterBT.style.display = "block"
