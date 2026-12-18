@@ -104,6 +104,8 @@ ol	{ padding-left: 18px; }
 
 #header	{ display: none; text-align: center; font-size: 16px; border: 1px solid black; border-radius: 8px 8px 0 0;}
 
+.foot { display: none; }
+
 /* PRINT OR CONVERT TO PDF SETTINGS*/
 
 @media print {
@@ -116,4 +118,5 @@ ol	{ padding-left: 18px; }
  .referencias	{ display: none; visibility: hidden; }
  #titles	{ display: none; visibility: hidden; }
  .arrowTop	{ visibility: hidden; padding-top: 3px; }
+ .foot		{ display: block; }
 }
